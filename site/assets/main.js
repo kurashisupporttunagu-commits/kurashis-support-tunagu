@@ -47,6 +47,30 @@
   const formNotice = document.querySelector("[data-form-notice]");
 
   if (form) {
+    const method = form.elements.namedItem('contact_method');
+    const phone = form.elements.namedItem('phone');
+    const email = form.elements.namedItem('email');
+    if (method && phone && email) {
+      const phoneBadge = form.querySelector('[data-phone-required]');
+      const emailBadge = form.querySelector('[data-email-required]');
+      const sync = () => {
+        const byPhone = method.value === '電話';
+        phone.required = byPhone;
+        email.required = !byPhone;
+        phone.disabled = !byPhone;
+        email.disabled = byPhone;
+        if (phoneBadge) phoneBadge.hidden = !byPhone;
+        if (emailBadge) emailBadge.hidden = byPhone;
+      };
+      method.add(new Option('電話', '電話'));
+      method.addEventListener('change', sync);
+      form.addEventListener('reset', () => queueMicrotask(sync));
+      window.addEventListener('pageshow', sync);
+      form.addEventListener('formdata', e => {
+        e.formData.set(method.value === '電話' ? 'email' : 'phone', '');
+      });
+      sync();
+    }
     if (config.formProvider === "netlify") {
       if (formNotice) {
         formNotice.textContent = "入力内容と添付ファイルはNetlify Formsを通じて送信されます。添付は合計8MB以内にしてください。";

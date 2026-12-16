@@ -14,9 +14,9 @@
     <div class="field field--full"><label for="address">町名・番地</label><input id="address" name="address" autocomplete="street-address" placeholder="現地調査を希望する場合は番地まで入力"></div>
     <div class="field"><label for="building_age">築年数</label><input id="building_age" name="building_age" placeholder="例：約15年、不明"></div>
     <div class="field"><label for="timing">希望時期</label><select id="timing" name="timing"><option>未定・まず相談</option><option>1か月以内</option><option>3か月以内</option><option>半年以内</option><option>時期を相談したい</option></select></div>
-    <div class="field"><label for="contact_method">希望連絡方法 <span class="required">必須</span></label><select id="contact_method" name="contact_method" required><option>電話</option><option>メール</option><option>LINE</option></select></div>
-    <div class="field"><label for="phone">電話番号</label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
-    <div class="field field--full"><label for="email">メールアドレス <span class="required">必須</span></label><input id="email" name="email" type="email" autocomplete="email" required></div>
+    <div class="field"><label for="contact_method">希望連絡方法 <span class="required">必須</span></label><select id="contact_method" name="contact_method" required><option value="メール">メール</option></select><small>LINEをご希望の場合は上の「LINEで写真相談」へ。</small></div>
+    <div class="field"><label for="phone">電話番号 <span class="required" data-phone-required hidden>必須</span></label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+    <div class="field field--full"><label for="email">メールアドレス <span class="required" data-email-required>必須</span></label><input id="email" name="email" type="email" autocomplete="email" required></div>
     <div class="field field--full"><label for="message">相談内容 <span class="required">必須</span></label><textarea id="message" name="message" placeholder="気になる場所、品物の種類と量、車両情報、希望時期など" required></textarea></div>
     <div class="field field--full"><label for="photo_overview">全体が分かる写真</label><input id="photo_overview" name="photo_overview" type="file" accept="image/jpeg,image/png,image/heic"><p class="small muted">建物、庭、回収品、買取品、車・バイクなど、相談内容の全体が分かる写真。1ファイルまで。</p></div>
     <div class="field field--full"><label for="photo_detail">気になる箇所・品物の写真</label><input id="photo_detail" name="photo_detail" type="file" accept="image/jpeg,image/png,image/heic"><p class="small muted">劣化箇所、品物の刻印や状態、車両の状態など。危険な場所へ上って撮影しないでください。</p></div>
