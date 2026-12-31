@@ -73,8 +73,41 @@
     }
     if (config.formProvider === "netlify") {
       if (formNotice) {
-        formNotice.textContent = "入力内容と添付ファイルはNetlify Formsを通じて送信されます。添付は合計8MB以内にしてください。";
+        formNotice.textContent = "入力内容と添付ファイルはNetlify Formsを通じて送信されます。添付は合計7.5MB以内にしてください。写真なしでも送信できます。";
       }
+      const attachmentFields = Array.from(form.querySelectorAll('input[type="file"]'));
+      const attachmentStatus = form.querySelector('#attachment-status');
+      const clearAttachments = form.querySelector('[data-clear-attachments]');
+      const checkAttachments = () => {
+        const size = attachmentFields.reduce((total, input) =>
+          total + Array.from(input.files || []).reduce((sum, file) => sum + file.size, 0), 0);
+        const tooLarge = size > 7500000;
+        if (clearAttachments) clearAttachments.hidden = !attachmentFields.some(input => input.files && input.files.length);
+        if (attachmentStatus) {
+          attachmentStatus.textContent = tooLarge
+            ? '添付の合計が7.5MBを超えています。添付を減らすか外して送信してください。入力内容はそのまま残ります。'
+            : '';
+        }
+        return !tooLarge;
+      };
+      attachmentFields.forEach(input => input.addEventListener('change', checkAttachments));
+      if (clearAttachments) clearAttachments.addEventListener('click', () => {
+        attachmentFields.forEach(input => { input.value = ''; });
+        checkAttachments();
+        attachmentFields[0]?.focus();
+      });
+      form.addEventListener('reset', () => queueMicrotask(checkAttachments));
+      window.addEventListener('pageshow', checkAttachments);
+      form.addEventListener('submit', event => {
+        if (!checkAttachments()) {
+          event.preventDefault();
+          if (attachmentStatus) {
+            attachmentStatus.setAttribute('tabindex', '-1');
+            attachmentStatus.focus();
+          }
+        }
+      });
+      checkAttachments();
     } else if (config.formEndpoint) {
       form.action = config.formEndpoint;
       form.method = "POST";
